@@ -1,0 +1,7 @@
+{
+  "name": "benijo-page",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "tsc --noEmit && vite build" },
+  "devDependencies": { "typescript": "^7.1.2", "vite": "^8.4.6" }
+}

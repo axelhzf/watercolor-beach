@@ -1,0 +1,11 @@
+node_modules/
+dist/
+_site/
+shots/
+preview/
+reference/photos/
+__pycache__/
+# holds local paths; rebuilt by the scripts beside it
+*.blend
+*.blend1
+.DS_Store

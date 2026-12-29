@@ -1,0 +1,20 @@
+{
+  "name": "benijo-model",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "model:build": "/Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 --python blender/build.py --",
+    "model:export": "/Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 --python blender/export.py"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

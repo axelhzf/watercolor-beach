@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benijo, a beach that paints itself</title>
+<meta name="description" content="Playa de Benijo, Tenerife, as a living shin-hanga print. Scroll and it paints itself, from gold to moonlight, in three different techniques.">
+<meta name="theme-color" content="#f0e7d6">
+<meta property="og:title" content="Benijo, a beach that paints itself">
+<meta property="og:description" content="A living Japanese-style print of a black sand beach in Tenerife. Scroll to pour the water.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="%VITE_SITE_URL%card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23b8402c'/%3E%3Cpath d='M2 13 4 6l2 1 1 3 2-7 3 3 2 7z' fill='%23f3ead8'/%3E%3C/svg%3E">
+<link rel="preload" href="./fonts/shippori-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage" role="img" aria-label="A painting of Playa de Benijo in the style of a Japanese print: a twin-towered rock in the sea, a dark cliff, a pale ridge, and wet black sand. It changes as you scroll."></div>
+<div id="thread" aria-hidden="true"><i></i></div>
+
+<main>
+  <!-- data-*: where the camera stands (u, v, near), the hour (t), which painting, and which way of looking at it -->
+  <section class="open" data-u=".5" data-v=".33" data-near="-.6" data-phone=".5 .5 0" data-t=".04">
+    <header>
+      <h1>Benijo</h1>
+      <div>
+        <p>A beach in Tenerife that paints itself, after the manner of a Japanese print.</p>
+        <p class="pour" id="pour">Scroll to pour the water</p>
+      </div>
+    </header>
+  </section>
+
+  <section class="right" data-u="0.3" data-v="0.2" data-near="1.5" data-phone=".3 .27 1.9" data-t="0.08">
+    <article class="slip" style="--c:#4d4a55">
+      <b lang="ja" aria-hidden="true">砂</b>
+      <h2>Black sand</h2>
+      <p>Benijo lies under the Anaga mountains, on Tenerife’s wild north coast. Its sand is volcano, ground fine by the sea.</p>
+      <p>Low tide leaves a wide, dark mirror. High tide takes nearly all of it back.</p>
+    </article>
+  </section>
+
+  <section class="left" data-u="0.56" data-v="0.56" data-near="1.4" data-phone=".635 .42 1.2" data-t="0.15">
+    <article class="slip" style="--c:#8a5a48">
+      <b lang="ja" aria-hidden="true">岩</b>
+      <h2>The rock</h2>
+      <p>Two broken towers just offshore, one blunt, the other narrowing to a single stone. This is the Roque de Benijo.</p>
+      <p>Here it stands a little larger than life. Printmakers did that too.</p>
+    </article>
+  </section>
+
+  <section class="left" data-u=".4" data-v=".46" data-near="1.5" data-phone=".47 .32 1.6" data-t=".25">
+    <article class="slip" style="--c:#d9705a">
+      <b lang="ja" aria-hidden="true">夕日</b>
+      <h2>The sun</h2>
+      <p>Around midsummer it goes down into the sea right beside the rock. That much is true. The colours are ours.</p>
+    </article>
+  </section>
+
+  <section class="right" data-u="0.64" data-v="0.5" data-near="-1" data-t="0.26">
+    <article class="slip" style="--c:#31507c">
+      <b lang="ja" aria-hidden="true">新版画</b>
+      <h2>Shin-hanga</h2>
+      <p>“New prints.” In early twentieth-century Japan, woodblock printing learned to hold weather: dusk, rain, snow, wet ground.</p>
+      <p>Kawase Hasui walked the country with a sketchbook. Carvers and printers turned his evenings into paper.</p>
+    </article>
+  </section>
+
+  <section class="left" data-u="0.36" data-v="0.5" data-near="-1" data-t="0.22" data-view="4" data-paint="3">
+    <article class="slip" style="--c:#6b5a86">
+      <b lang="ja" aria-hidden="true">色</b>
+      <h2>One block, one colour</h2>
+      <p>Each colour is carved on its own block and pressed by hand, one over another, until a picture appears.</p>
+      <p>Here are the eight pigments of this one, each alone.</p>
+    </article>
+  </section>
+
+  <section class="right" data-u=".42" data-v=".9" data-near="1.7" data-phone=".5 .69 1.6" data-t=".33">
+    <article class="slip" style="--c:#1f3a68">
+      <b lang="ja" aria-hidden="true">ぼかし</b>
+      <h2>Bokashi</h2>
+      <p>The printer wipes the wet block so the colour fades to nothing. No line, no edge. That is how a sky gets dark.</p>
+    </article>
+  </section>
+
+  <section class="right" data-u="0.64" data-v="0.5" data-near="-1" data-t="0.3">
+    <article class="slip" style="--c:#b8402c">
+      <b lang="ja" aria-hidden="true">三</b>
+      <h2>No wood was carved</h2>
+      <p>We painted the same beach three times, in code, three different ways. The red seals below change the hand that paints.</p>
+    </article>
+  </section>
+
+  <section class="left" data-u="0.36" data-v="0.5" data-near="-1" data-t="0.3" data-paint="1" data-view="1">
+    <article class="slip" style="--c:#6f97a8">
+      <b lang="ja" aria-hidden="true">計算</b>
+      <h2>The first hand is arithmetic</h2>
+      <p>No model, no image files. Every point on the paper knows how far it is from every outline, like sand raked around stones.</p>
+    </article>
+  </section>
+  <section class="left" data-u="0.46" data-v="0.5" data-near="1.25" data-phone=".62 .42 1.2" data-t="0.27" data-paint="1">
+    <article class="slip" style="--c:#c98a86">
+      <h2>From distance, everything</h2>
+      <p>Ink thickens near an edge. Pigment pools there. Waves, sky and reflections are formulas, asked again sixty times a second.</p>
+    </article>
+  </section>
+
+  <section class="right" data-u="0.64" data-v="0.5" data-near="-1" data-t="0.28" data-paint="2" data-view="1">
+    <article class="slip" style="--c:#77736a">
+      <b lang="ja" aria-hidden="true">彫刻</b>
+      <h2>The second hand carves</h2>
+      <p>The rocks were sculpted in three dimensions, slab by slab, after photographs. Then we let light fall on them, in grey.</p>
+    </article>
+  </section>
+  <section class="left" data-u="0.46" data-v="0.52" data-near="1.3" data-phone=".62 .42 1.2" data-t="0.5" data-paint="2">
+    <article class="slip" style="--c:#2b4a86">
+      <h2>Then forgets</h2>
+      <p>The hard part is leaving things out. All that light becomes a few flat tones, an ink line, and bare paper for the foam.</p>
+    </article>
+  </section>
+
+  <section class="left" data-u="0.36" data-v="0.5" data-near="-1" data-t="0.5" data-paint="3" data-view="3">
+    <article class="slip" style="--c:#4a4a4a">
+      <b lang="ja" aria-hidden="true">水</b>
+      <h2>The third hand is water</h2>
+      <p>Under this one lies a rough model you were never meant to see. It only tells the brush where to go.</p>
+    </article>
+  </section>
+  <section class="right" data-u="0.64" data-v="0.5" data-near="-1" data-t="0.5" data-paint="3" data-view="1">
+    <article class="slip" style="--c:#26262e">
+      <h2>First, the ink</h2>
+      <p>The key block: every contour, some of them dry and broken, as if the brush were running out.</p>
+    </article>
+  </section>
+  <section class="left" data-u="0.5" data-v="0.16" data-near="1.8" data-phone=".66 .25 2" data-t="0.4" data-paint="3">
+    <article class="slip" style="--c:#24407a">
+      <h2>Then, the flood</h2>
+      <p>Water carries eight pigments across the paper. They drift, settle in the grain and gather at the edge of each puddle as it dries.</p>
+      <p>Nobody draws those edges. They happen.</p>
+    </article>
+  </section>
+
+  <section class="moon" data-u="0.44" data-v="0.66" data-near="1.5" data-phone=".44 .5 1.15" data-t="0.75">
+    <article class="slip" style="--c:#14264d">
+      <b lang="ja" aria-hidden="true">月</b>
+      <h2>Night</h2>
+      <p>The tide keeps breathing. You can stay.</p>
+    </article>
+  </section>
+
+  <section class="yours" id="yours" data-u=".5" data-v=".37" data-near="-1" data-t=".9">
+    <div class="tray">
+      <h2>Now you</h2>
+      <p>Touch the paper. Clear water makes the paint bloom.</p>
+      <label for="hour">Hour</label><input id="hour" type="range" min="0" max="1" step="0.002" value="0.9" aria-valuetext="Dawn">
+      <div class="acts">
+        <button id="flow" aria-pressed="false">Let the day pass</button>
+        <button id="again">Paint it again</button>
+        <button id="keep">Keep this print</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <h2>Colophon</h2>
+  <div>
+    <p>An original picture made in homage. No print was copied, and the seals belong to no artist or publisher.</p>
+    <p>The rocks were studied from photographs shared by <a href="https://commons.wikimedia.org/w/index.php?search=Playa+de+Benijo&amp;ns6=1">Wikimedia Commons</a> contributors. Their places come from the map by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    <p>The water follows <a href="https://grail.cs.washington.edu/projects/watercolor/">Computer-Generated Watercolor</a> by Curtis, Anderson, Seims, Fleischer and Salesin, 1997. The rocks of the second hand were carved in <a href="https://www.blender.org/">Blender</a>.</p>
+    <p>If you visit: there are many steps, no lifeguard, and a strong sea. Check the tide.</p>
+  </div>
+</footer>
+
+<nav id="hands" aria-label="Choose a painting">
+  <button value="1" aria-pressed="false"><b lang="ja" aria-hidden="true">一</b><span>Shaders</span></button>
+  <button value="2" aria-pressed="false"><b lang="ja" aria-hidden="true">二</b><span>Model</span></button>
+  <button value="3" aria-pressed="true"><b lang="ja" aria-hidden="true">三</b><span>Pigment</span></button>
+</nav>
+<noscript><style>#hands, #yours, .pour { display: none !important } #stage { background-image: url(./still.jpg) } h1, header p { color: #f7f0e2 !important; mix-blend-mode: normal !important }</style></noscript>
+<p id="note" role="status"></p>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

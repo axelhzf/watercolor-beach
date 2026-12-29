@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playa de Benijo</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="print" role="img" aria-label="A living woodblock print of Playa de Benijo: two black basalt towers in the sea, a dark cliff, distant ridges and wet sand"></canvas>
+    <div id="controls" role="group" aria-label="Painting controls" hidden>
+      <button id="replay" type="button">paint again</button>
+      <label><span class="sr">Time of day</span><input id="time" type="range" min="0" max="1" step="0.005" /></label>
+      <button id="flow" type="button" aria-pressed="true">hold this hour</button>
+      <button id="save" type="button">save</button>
+    </div>
+    <div id="message" role="alert" hidden><p></p><small></small></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

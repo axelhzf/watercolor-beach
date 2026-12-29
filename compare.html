@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benijo: three paintings</title>
+<style>
+  body{margin:0;background:#d9d2c3;color:#2b2f3a;font:15px/1.4 Georgia,serif;min-height:100vh;display:flex;flex-direction:column}
+  main{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px;align-items:center}
+  figure{margin:0;display:flex;flex-direction:column;gap:6px}
+  iframe{width:100%;aspect-ratio:3/2;border:0;background:#efe8d8}
+  figcaption{display:flex;justify-content:space-between;align-items:baseline}
+  main.solo{grid-template-columns:1fr;justify-items:center}
+  main.solo figure{width:min(100%,calc((100vh - 130px)*1.5))}
+  footer{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;border-top:1px solid #b9b09d}
+  label{display:flex;gap:10px;align-items:center;flex:1;min-width:240px}
+  input[type=range]{flex:1;accent-color:#2f4a6d}
+  button{font:inherit;color:inherit;background:none;border:1px solid #8d8574;padding:4px 10px;cursor:pointer}
+  button[aria-pressed=true]{background:#2f4a6d;color:#f3eddf;border-color:#2f4a6d}
+  @media(max-width:800px){main{grid-template-columns:1fr}}
+</style>
+<main></main>
+<footer>
+  <span id="views"></span>
+  <label>Time of day <input id="t" type="range" min="0" max="1" step="0.005" value="0.25"><output id="name"></output></label>
+  <button id="cycle" aria-pressed="false">Let time pass</button>
+  <button id="intro">Paint again</button>
+</footer>
+<script>
+const works=[['1-shader','1. Shaders only'],['2-model','2. Detailed model, painted'],['3-pigment','3. Pigment simulation']]
+const main=document.querySelector('main'),slider=document.getElementById('t'),cycle=document.getElementById('cycle')
+let shown='all',flowing=false
+const label=t=>['Gold','Dusk','Blue hour','Night','Gold'][Math.round(t*4)]
+const send=()=>{document.getElementById('name').textContent=label(+slider.value)
+  main.querySelectorAll('iframe').forEach(f=>f.contentWindow.postMessage({type:'benijo:time',t:flowing?null:+slider.value},'*'))}
+// Hidden versions are removed, not just hidden, so a single view runs at full speed.
+function draw(intro){
+  main.className=shown==='all'?'':'solo';main.replaceChildren()
+  for(const [dir,title] of works.filter(w=>shown==='all'||shown===w[0])){
+    const fig=document.createElement('figure'),f=document.createElement('iframe'),c=document.createElement('figcaption')
+    f.title=title;f.src=`preview/${dir}/index.html?seed=1&ui=0${intro?'':'&skipIntro'}`;f.onload=()=>setTimeout(send,300)
+    c.innerHTML=`<span>${title}</span><a href="preview/${dir}/index.html">Open alone</a>`
+    fig.append(f,c);main.append(fig)}
+  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.value===shown))}
+for(const [v,l] of [['all','All three'],...works.map(w=>[w[0],w[1].slice(0,1)])]){
+  const b=document.createElement('button');b.value=v;b.textContent=l;b.onclick=()=>{shown=v;draw(false)}
+  document.getElementById('views').append(b,' ')}
+slider.oninput=()=>{flowing=false;cycle.setAttribute('aria-pressed','false');send()}
+cycle.onclick=()=>{flowing=!flowing;cycle.setAttribute('aria-pressed',flowing);send()}
+document.getElementById('intro').onclick=()=>draw(true)
+draw(false)
+</script>
+</html>

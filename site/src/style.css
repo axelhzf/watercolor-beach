@@ -1,0 +1,110 @@
+@font-face { font-family: Shippori; font-weight: 500; font-display: swap; src: url('/fonts/shippori-medium.woff2') format('woff2') }
+@font-face { font-family: Shippori; font-weight: 800; font-display: swap; src: url('/fonts/shippori-extrabold.woff2') format('woff2') }
+
+:root { --paper: #f0e7d6; --slip: #f7f0e2; --ink: #22243a; --seal: #b8402c; color-scheme: light }
+* { box-sizing: border-box; min-width: 0 }
+html { background: var(--paper) }
+body { margin: 0; color: var(--ink); font: 500 18px/1.6 Shippori, 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif; overflow-x: clip; -webkit-tap-highlight-color: transparent }
+h1, h2, p { margin: 0 }
+h1, h2, b { font-weight: 800 }
+a { color: inherit; text-underline-offset: .2em }
+:focus-visible { outline: 3px solid var(--seal); outline-offset: 3px }
+
+/* ---- the painting, behind everything ---- */
+#stage { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; background: var(--paper) center / cover }
+#stage.still { background-image: url('/still.jpg') }
+#stage.still ~ main h1, #stage.still ~ main header p { color: #f7f0e2; mix-blend-mode: normal }
+.sheet { position: absolute; inset: 0; mask-repeat: no-repeat; mask-position: 58% 48% }
+.sheet iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none }
+
+main { position: relative; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 2c4 6 7 9 7 14a7 7 0 0 1-14 0c0-5 3-8 7-14z' fill='%23f7f0e2' fill-opacity='.75' stroke='%2322243a' stroke-width='1.6'/%3E%3C/svg%3E") 13 3, crosshair; touch-action: pan-y }
+section { min-height: 165vh; display: flex; align-items: center; padding: 0 clamp(16px, 7vw, 120px) }
+.right { justify-content: flex-end }
+.moon { justify-content: flex-start }
+
+/* ---- opening ---- */
+.open { min-height: 210vh; align-items: flex-start }
+header { height: 100vh; height: 100svh; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 5vw; padding: 0 0 max(9vh, 60px) clamp(0px, 3vw, 60px) }
+h1 { flex: none; font-size: clamp(5.2rem, 15vw, 15rem); line-height: .8; letter-spacing: -.045em; margin-left: -.05em; mix-blend-mode: multiply }
+header p { font-size: clamp(1.1rem, 1.7vw, 1.45rem); line-height: 1.4; max-width: 19em; text-wrap: balance }
+header div { padding-right: 4vw }
+header .pour { margin-top: .8em; color: var(--seal); display: flex; align-items: center; gap: .6em }
+.pour::before { content: ''; width: .62em; height: .62em; background: currentColor; border-radius: 0 60% 60% 60%; rotate: 45deg; animation: drip 2.6s ease-in infinite }
+@keyframes drip { 0% { translate: 0 -.5em; opacity: 0 } 25%, 55% { translate: 0 0; opacity: 1 } 100% { translate: 0 1.3em; opacity: 0 } }
+
+/* ---- tanzaku: the narrow slips that carry words on a print ---- */
+.slip { position: relative; width: min(100%, 23.5rem); padding: 6.2rem 1.9rem 2.1rem; background: linear-gradient(var(--c) 1rem, color-mix(in oklab, var(--c) 82%, var(--slip)) 3.4rem, var(--slip) 6.9rem); clip-path: polygon(0 .4%, 18% 0, 41% .5%, 66% .1%, 100% .6%, 99.5% 21%, 100% 47%, 99.4% 72%, 100% 99.5%, 74% 100%, 49% 99.4%, 23% 100%, .4% 99.5%, 0 68%, .6% 39%); display: grid; gap: .85rem; cursor: auto; touch-action: auto }
+.right .slip { rotate: .5deg }
+.left .slip { rotate: -.5deg }
+.slip:has(b) { padding-right: 5.6rem }
+.slip b { position: absolute; top: 1.5rem; right: 1.3rem; writing-mode: vertical-rl; font-size: 2.9rem; line-height: 1; letter-spacing: .04em; color: var(--ink) }
+.slip b::first-letter { color: var(--slip) }
+.slip h2 { font-size: 1.85rem; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance }
+.slip p { text-wrap: pretty }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* a slip is lowered onto the picture like a hanging scroll, then rolled up again */
+    .slip { animation: hang linear both; animation-timeline: view(block) }
+    @keyframes hang { 0% { transform: translateY(12vh) } 50% { transform: none } 100% { transform: translateY(-9vh) } }
+    .slip b { animation: sink linear both; animation-timeline: view(block 20% 20%) }
+    @keyframes sink { from { transform: translateY(-1.4rem) } to { transform: translateY(1.4rem) } }
+  }
+}
+
+/* ---- the thread of the day ---- */
+#thread { position: fixed; z-index: 2; left: 22px; top: 14vh; height: 72vh; width: 1px; background: color-mix(in srgb, var(--ink) 35%, transparent); opacity: 0; transition: opacity .8s }
+#thread i { position: absolute; left: -7px; top: -7px; width: 15px; height: 15px; border-radius: 50%; background: var(--disc, #e08a3c); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 40%, transparent); will-change: transform }
+.begun:not(.ended) #thread { opacity: 1 }
+
+/* ---- three seals ---- */
+#hands { position: fixed; z-index: 3; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 160%; display: flex; gap: 6px; padding: 6px; background: var(--slip); transition: translate .7s cubic-bezier(.2, .8, .2, 1) }
+.begun:not(.ended) #hands { translate: -50% 0 }
+#hands button { display: flex; align-items: center; gap: .55rem; min-height: 46px; padding: 0 .9rem 0 .4rem; border: 0; background: none; color: var(--ink); font: 500 1rem/1 Shippori, serif; cursor: pointer }
+#hands b { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid var(--seal); color: var(--seal); font-size: 1.15rem; border-radius: 3px; transition: background .4s, color .4s }
+#hands [aria-pressed=false]:hover b { background: color-mix(in srgb, var(--seal) 15%, transparent) }
+#hands [aria-pressed=true] b { background: var(--seal); color: var(--slip) }
+#hands .busy b { animation: press .7s ease-in-out infinite alternate }
+@keyframes press { to { scale: .86 } }
+
+/* ---- your turn ---- */
+.yours { min-height: 190vh; align-items: flex-end; justify-content: center; padding-bottom: 104px }
+section .tray { position: sticky; bottom: 92px }
+.tray { width: min(100%, 46rem); padding: 1.3rem 1.6rem 1.4rem; background: var(--slip); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1.1rem; align-items: center; cursor: auto; clip-path: polygon(0 1%, 33% 0, 70% 1.2%, 100% 0, 99.7% 52%, 100% 99%, 61% 100%, 28% 98.8%, 0 100%, .3% 48%) }
+.tray h2 { font-size: 1.85rem; line-height: 1.1 }
+.acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem }
+.acts button { min-height: 46px; padding: 0 1.1rem; border: 1.5px solid var(--ink); border-radius: 3px; background: none; color: inherit; font: inherit; cursor: pointer }
+.acts button:hover { background: color-mix(in srgb, var(--ink) 9%, transparent) }
+.acts [aria-pressed=true] { background: var(--ink); color: var(--slip) }
+input[type=range] { appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(90deg, #e3a94f, #dd7d68 25%, #3d5d99 50%, #142552 75%, #a59bb0 90%, #e3a94f) center / 100% 10px no-repeat; cursor: pointer }
+input::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--slip); border: 2px solid var(--ink) }
+input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--slip); border: 2px solid var(--ink) }
+
+footer { position: relative; z-index: 1; background: #1b2b52; color: #f0e7d6; padding: clamp(56px, 9vw, 130px) clamp(20px, 9vw, 160px) 150px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(24px, 6vw, 90px) }
+footer::before { content: ''; position: absolute; inset: -119px 0 auto; height: 120px; background: linear-gradient(transparent, #1b2b52); pointer-events: none }
+footer h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1 }
+footer div { columns: 2 17rem; column-gap: 3rem }
+footer p { break-inside: avoid; margin-bottom: 1.2em }
+
+#note { position: fixed; z-index: 4; top: 16px; left: 50%; translate: -50% 0; max-width: calc(100vw - 32px); padding: .5rem 1rem; background: var(--slip) }
+#note:empty { display: none }
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  body { font-size: 17px }
+  section { align-items: flex-end; padding-inline: 16px; min-height: 175vh; padding-bottom: 45vh; justify-content: center }
+  header { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 1.6rem }
+  header div { padding: 0 }
+  .open { align-items: flex-start; padding-bottom: 0; min-height: 200vh }
+  .slip { width: 100%; padding: 3.6rem 1.35rem 1.5rem; gap: .6rem; background: linear-gradient(var(--c) .8rem, color-mix(in oklab, var(--c) 82%, var(--slip)) 2.6rem, var(--slip) 5rem) }
+  .slip:has(b) { padding-right: 4.4rem }
+  .slip b { font-size: 2.3rem; top: 1rem; right: 1rem }
+  .slip h2, .tray h2 { font-size: 1.6rem }
+  .yours { padding-bottom: 92px }
+  .tray { padding: 1.1rem 1.1rem 1.2rem; grid-template-columns: minmax(0, 1fr) }
+  .tray label { display: none }
+  .acts button { flex: 1 1 auto; padding: 0 .7rem }
+  #thread { display: none }
+  #hands button { padding-right: .6rem; gap: .4rem; font-size: .95rem }
+  footer { grid-template-columns: minmax(0, 1fr) }
+}
+@media (prefers-reduced-motion: reduce) { .pour::before, #hands .busy b { animation: none } #hands, #thread { transition: none } }
