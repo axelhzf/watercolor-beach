@@ -1,6 +1,6 @@
 # Benijo
 
-**[See it paint itself](https://axelhzf.github.io/watercolor-beach/)**
+**[See it paint itself](https://axelhzf.com/watercolor-beach/)**
 
 Playa de Benijo, Tenerife, as a living print in the manner of shin-hanga. One page, one beach, three ways of painting it in the browser.
 

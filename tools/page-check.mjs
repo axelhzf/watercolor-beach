@@ -1,6 +1,6 @@
-// node tools/page-check.mjs <port>: the page's behaviour, one browser, one page at a time
+// node tools/page-check.mjs <port or address>: the page's behaviour, one browser, one page at a time
 import { chromium } from 'playwright-core'
-const url = `http://127.0.0.1:${process.argv[2]}/_site/`, args = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist']
+const at = process.argv[2], url = at.startsWith('http') ? at : `http://127.0.0.1:${at}/_site/`, args = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist']
 const ok = (name, v, extra = '') => console.log(v ? 'ok  ' : 'FAIL', name, extra)
 let b = await chromium.launch({ channel: 'chromium', headless: true, args })
 const open = async (o = {}) => { const p = await b.newPage({ viewport: { width: 1280, height: 800 }, ...o }); p.bad = []; p.on('console', m => m.type() === 'error' && p.bad.push(m.text())); p.on('pageerror', e => p.bad.push(e.message)); p.on('response', r => r.status() >= 400 && p.bad.push(r.url())); await p.goto(url); return p }

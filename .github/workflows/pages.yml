@@ -26,9 +26,10 @@ jobs:
           node-version: 22
       - id: pages
         uses: actions/configure-pages@v6
-      - run: node build.mjs --install
+      # the link preview needs a full, secure address
+      - run: VITE_SITE_URL="https://${BASE#*://}/" node build.mjs --install
         env:
-          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          BASE: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
